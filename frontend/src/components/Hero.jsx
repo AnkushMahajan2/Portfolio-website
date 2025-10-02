@@ -7,11 +7,11 @@ const Hero = () => {
   useEffect(() => {
     const options = {
       strings: [
-        'Hey, I\'m <span style="color: #00D5FF;">Ankush.</span>',
-        'Hey, I\'m a <span style="color: #00D5FF;">Full-Stack Engineer</span>',
-        'Hey, I\'m a <span style="color: #00D5FF;">Software Developer</span>',
-        'Hey, I\'m building with <span style="color: #00D5FF;">Java & React</span>',
-        'Hey, I\'m exploring <span style="color: #00D5FF;">AI & Cloud</span>'
+        "Full-Stack Engineer",
+        "Software Developer",
+        "Java + React",
+        "Cloud-native builder",
+        "Exploring AI"
       ],
       typeSpeed: 70,
       backSpeed: 45,
@@ -20,8 +20,7 @@ const Hero = () => {
       loop: true,
       showCursor: true,
       cursorChar: "▍",
-      smartBackspace: true,
-      contentType: 'html'
+      smartBackspace: true
     };
 
     const typed = new Typed(typedElement.current, options);
