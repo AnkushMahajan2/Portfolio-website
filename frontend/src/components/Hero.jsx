@@ -7,10 +7,10 @@ const Hero = () => {
   useEffect(() => {
     const options = {
       strings: [
-        "Full-Stack Engineer",
-        "Software Developer",
-        "Java + React",
-        "Cloud-native builder"
+        "Hey, I'm a Full-Stack Engineer",
+        "Hey, I'm a Software Developer",
+        "Hey, I'm building with Java & React",
+        "Hey, I'm exploring AI & Cloud"
       ],
       typeSpeed: 70,
       backSpeed: 45,
@@ -18,7 +18,7 @@ const Hero = () => {
       backDelay: 1200,
       loop: true,
       showCursor: true,
-      cursorChar: "|",
+      cursorChar: "▍",
       smartBackspace: true
     };
 
