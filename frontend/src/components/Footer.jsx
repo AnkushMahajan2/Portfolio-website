@@ -5,7 +5,7 @@ const Footer = () => {
   const socialLinks = [
     {
       icon: Github,
-      link: "https://github.com/WePieOfficial",
+      link: "https://github.com/AnkushMahajan2",
       label: "GitHub"
     },
     {
