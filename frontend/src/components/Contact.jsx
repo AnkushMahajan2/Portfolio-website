@@ -18,8 +18,8 @@ const Contact = () => {
     {
       icon: Github,
       label: "GitHub",
-      value: "WePieOfficial",
-      link: "https://github.com/WePieOfficial"
+      value: "AnkushMahajan2",
+      link: "https://github.com/AnkushMahajan2"
     },
     {
       icon: MapPin,
