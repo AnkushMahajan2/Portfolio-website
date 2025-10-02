@@ -50,12 +50,15 @@ const Hero = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16">
           <div className="flex-1 text-left animate-fade-up">
-            <h1 className="text-5xl lg:text-7xl font-bold text-[#E5E7EB] mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+            <h1 className="text-5xl lg:text-7xl font-bold text-[#E5E7EB] mb-6" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
               Hey, I'm <span className="text-[#00D5FF]">Ankush.</span>
             </h1>
-            <div className="text-2xl lg:text-3xl text-[#9CA3AF] mb-8 h-12" style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500 }}>
+            <div className="text-2xl lg:text-3xl text-[#00D5FF] mb-4 h-12" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 500 }}>
               <span ref={typedElement}></span>
             </div>
+            <p className="text-lg text-[#9CA3AF] mb-8 leading-relaxed">
+              Building modern solutions using Software, Java, React, and Cloud.
+            </p>
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={() => scrollToSection("projects")}
