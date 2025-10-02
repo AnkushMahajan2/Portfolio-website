@@ -10,7 +10,7 @@
 
 /* Typewriter cursor blink */
 .typed-cursor {
-  color: #00D5FF;
+  color: #00D5FF !important;
   animation: blink 1s infinite;
 }
 
@@ -21,4 +21,14 @@
   50%, 100% {
     opacity: 0;
   }
+}
+
+/* Typed.js text styling */
+.typed-cursor {
+  font-weight: 700;
+}
+
+/* Make "Ankush" cyan in typed strings */
+span[class*="typed"] {
+  color: #E5E7EB;
 }
