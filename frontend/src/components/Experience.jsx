@@ -9,10 +9,10 @@ const Experience = () => {
       period: "Nov 2022 – Present",
       location: "Hyderabad, IN / Exton, PA",
       achievements: [
-        "Amazon UTP/OrderPad: Reduced order errors by 25% and ensured zero downtime during fulfillment launches.",
-        "BDO Bank: Cut transaction times from 24s → 5s with Redis caching.",
-        "Gov Chatbots: Built Dialogflow CX bots enabling 24/7 digital access; second bot delivered 30% faster.",
-        "Internal Products: Migrated API proxies with 100% uptime and redesigned analytics for maintainability."
+        { text: "Amazon UTP/OrderPad: Reduced order errors by ", metric: "25%" },
+        { text: "BDO Bank: Cut transaction times from ", metric: "24s → 5s" },
+        { text: "Gov Chatbots: Second bot delivered ", metric: "30% faster" },
+        { text: "Internal Products: Migrated API proxies with ", metric: "100% uptime" }
       ],
       side: "left"
     },
@@ -22,9 +22,9 @@ const Experience = () => {
       period: "May 2022 – Nov 2022",
       location: "Remote",
       achievements: [
-        "Launched NFT co-ownership platform for fractional buying.",
-        "Deployed Web3 infra (Alchemist nodes, blockchain integrations).",
-        "Implemented smart contracts for secure, transparent asset sharing."
+        { text: "Launched NFT co-ownership platform for fractional buying." },
+        { text: "Deployed Web3 infra (Alchemist nodes, blockchain integrations)." },
+        { text: "Implemented smart contracts for secure, transparent asset sharing." }
       ],
       side: "right"
     },
@@ -34,24 +34,26 @@ const Experience = () => {
       period: "May 2018 – Aug 2019",
       location: "Pune, IN",
       achievements: [
-        "Integrated Hibernate ORM to reduce query times by 30%.",
-        "Modernized legacy systems with Spring Boot, boosting reliability.",
-        "Built a REST API configuration model for cleaner integrations."
+        { text: "Integrated Hibernate ORM to reduce query times by ", metric: "30%" },
+        { text: "Modernized legacy systems with Spring Boot, boosting reliability." },
+        { text: "Built a REST API configuration model for cleaner integrations." }
       ],
       side: "left"
     }
   ];
 
   return (
-    <section id="experience" className="py-24 bg-white">
+    <section id="experience" className="py-24 bg-[#0D1117]">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Experience</h2>
-          <div className="w-20 h-1 bg-[#0891B2] mx-auto rounded-full"></div>
+          <h2 className="text-4xl lg:text-5xl font-bold text-[#E5E7EB] mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+            Experience
+          </h2>
+          <div className="w-20 h-1 bg-[#00D5FF] mx-auto rounded-full shadow-[0_0_10px_rgba(0,213,255,0.6)]"></div>
         </div>
 
         <div className="relative">
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-[#0891B2]/30 hidden lg:block"></div>
+          <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-[#00D5FF] opacity-30 hidden lg:block"></div>
 
           <div className="space-y-12">
             {experiences.map((exp, index) => (
@@ -63,14 +65,16 @@ const Experience = () => {
               >
                 <div className="flex-1"></div>
                 
-                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#0891B2] rounded-full border-4 border-white shadow-lg hidden lg:block z-10"></div>
+                <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#00D5FF] rounded-full border-4 border-[#0D1117] shadow-[0_0_15px_rgba(0,213,255,0.8)] hidden lg:block z-10"></div>
 
                 <div className="flex-1">
-                  <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                  <div className="bg-[#0F172A] border border-[#1F2937] rounded-2xl p-8 hover:border-[#00D5FF] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(0,213,255,0.2)]">
                     <div className="mb-4">
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">{exp.company}</h3>
-                      <p className="text-lg text-[#0891B2] font-semibold mb-3">{exp.role}</p>
-                      <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                      <h3 className="text-2xl font-bold text-[#E5E7EB] mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+                        {exp.company}
+                      </h3>
+                      <p className="text-lg text-[#00D5FF] font-semibold mb-3">{exp.role}</p>
+                      <div className="flex flex-wrap gap-4 text-sm text-[#9CA3AF]">
                         <div className="flex items-center gap-2">
                           <Calendar size={16} />
                           <span>{exp.period}</span>
@@ -83,9 +87,16 @@ const Experience = () => {
                     </div>
                     <ul className="space-y-3">
                       {exp.achievements.map((achievement, i) => (
-                        <li key={i} className="flex gap-3 text-gray-700">
-                          <span className="text-[#0891B2] font-bold mt-1">•</span>
-                          <span>{achievement}</span>
+                        <li key={i} className="flex gap-3 text-[#9CA3AF]">
+                          <span className="text-[#00D5FF] font-bold mt-1">•</span>
+                          <span>
+                            {achievement.text}
+                            {achievement.metric && (
+                              <span className="inline-block ml-1 px-2 py-0.5 bg-[rgba(0,213,255,0.12)] text-[#BDEFFF] rounded text-sm font-semibold">
+                                {achievement.metric}
+                              </span>
+                            )}
+                          </span>
                         </li>
                       ))}
                     </ul>

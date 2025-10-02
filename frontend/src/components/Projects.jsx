@@ -10,7 +10,8 @@ const Projects = () => {
       tags: ["React", "Node.js", "Web3", "Smart Contracts", "AWS"],
       link: "https://github.com/WePieOfficial",
       linkType: "github",
-      featured: true
+      featured: true,
+      logo: "https://avatars.githubusercontent.com/u/108446600?s=200&v=4"
     },
     {
       title: "Amazon Case Study",
@@ -36,47 +37,62 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-24 bg-gray-50">
+    <section id="projects" className="py-24 bg-[#0B1220]">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Projects</h2>
-          <div className="w-20 h-1 bg-[#0891B2] mx-auto rounded-full"></div>
+          <h2 className="text-4xl lg:text-5xl font-bold text-[#E5E7EB] mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+            Projects
+          </h2>
+          <div className="w-20 h-1 bg-[#00D5FF] mx-auto rounded-full shadow-[0_0_10px_rgba(0,213,255,0.6)]"></div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <div
               key={index}
-              className={`bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 ${
-                project.featured ? "md:col-span-2 bg-gradient-to-br from-[#0891B2]/5 to-white" : ""
+              className={`bg-[#0F172A] rounded-2xl p-8 border transition-all duration-300 hover:-translate-y-2 group ${
+                project.featured 
+                  ? "md:col-span-2 border-[#00D5FF] shadow-[0_0_30px_rgba(0,213,255,0.2)] hover:shadow-[0_0_50px_rgba(0,213,255,0.3)]" 
+                  : "border-[#1F2937] hover:border-[#00D5FF] hover:shadow-[0_0_30px_rgba(0,213,255,0.2)]"
               }`}
             >
               <div className="flex items-start justify-between mb-4">
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">{project.title}</h3>
-                  {project.subtitle && (
-                    <p className="text-sm text-gray-600 font-medium">{project.subtitle}</p>
+                <div className="flex items-center gap-4">
+                  {project.logo && (
+                    <img 
+                      src={project.logo} 
+                      alt={project.title}
+                      className="w-12 h-12 rounded-lg logo-grayscale"
+                    />
                   )}
+                  <div>
+                    <h3 className="text-2xl font-bold text-[#E5E7EB] mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+                      {project.title}
+                    </h3>
+                    {project.subtitle && (
+                      <p className="text-sm text-[#9CA3AF] font-medium">{project.subtitle}</p>
+                    )}
+                  </div>
                 </div>
                 {project.linkType === "github" && (
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 text-gray-600 hover:text-[#0891B2] transition-colors duration-200"
+                    className="p-2 text-[#9CA3AF] hover:text-[#00D5FF] transition-colors duration-200"
                   >
                     <Github size={24} />
                   </a>
                 )}
               </div>
 
-              <p className="text-gray-700 mb-6 leading-relaxed">{project.description}</p>
+              <p className="text-[#9CA3AF] mb-6 leading-relaxed">{project.description}</p>
 
               <div className="flex flex-wrap gap-2 mb-4">
                 {project.tags.map((tag, i) => (
                   <span
                     key={i}
-                    className="px-3 py-1 bg-[#0891B2]/10 text-[#0891B2] rounded-full text-sm font-medium"
+                    className="px-3 py-1 bg-[rgba(0,213,255,0.12)] text-[#BDEFFF] rounded-full text-sm font-medium"
                   >
                     {tag}
                   </span>
@@ -84,7 +100,7 @@ const Projects = () => {
               </div>
 
               {project.linkType === "case-study" && (
-                <button className="text-[#0891B2] font-medium hover:underline inline-flex items-center gap-2">
+                <button className="text-[#00D5FF] font-medium hover:underline inline-flex items-center gap-2">
                   Request Details
                   <ExternalLink size={16} />
                 </button>
